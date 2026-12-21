@@ -30,6 +30,15 @@ static class Entry {
         SetProcessDPIAware();
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
+        if(args.Length==1 && args[0]=="--licenses") {
+            var text=System.Text.Encoding.UTF8.GetString(Resource("LICENSE.txt"))+"\r\n\r\n"+
+                     System.Text.Encoding.UTF8.GetString(Resource("NOTICE.txt"));
+            var form=new Form {Text="Abyss — WebView2",Width=800,Height=650};
+            form.Controls.Add(new TextBox {Text=text.Replace("\r\n","\n").Replace("\n","\r\n"),
+                ReadOnly=true,Multiline=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill});
+            Application.Run(form);
+            return;
+        }
         try {Run();} catch(Exception e){ Fail(e); }
     }
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]

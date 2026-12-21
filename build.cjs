@@ -1,5 +1,5 @@
 const fs=require('node:fs')
 const read=name=>fs.readFileSync('Web/'+name,'utf8')
 const code=read('game.js').replace('/*MESHES*/',()=>read('models.js'))
-const game=read('index.html').replace('/*STYLES*/',()=>read('style.css')).replace('/*CODE*/',()=>code)
+const game=require('./Web/layout.cjs').replace('/*STYLES*/',()=>read('style.css')).replace('/*CODE*/',()=>code)
 fs.writeFileSync('Abyss.html',game)

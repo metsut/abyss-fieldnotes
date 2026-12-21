@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abyss · Край Бездны</title>
+module.exports = `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abyss · Край Бездны</title>
 <style>/*STYLES*/</style>
 <canvas id="world"></canvas>
 <div id="hud" hidden>
@@ -11,4 +11,4 @@
  <div id="note"></div><div id="tips"></div>
 </div>
 <main id="menu"><section id="panel"></section></main>
-<div id="pack" hidden><div id="sheet" role="dialog" aria-label="Инвентарь"></div></div><script>/*CODE*/</script></html>
+<div id="pack" hidden><div id="sheet" role="dialog" aria-label="Инвентарь"></div></div><script>/*CODE*/</script></html>\r\n`
