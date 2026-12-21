@@ -1,0 +1,82 @@
+
+*{box-sizing:border-box}body{margin:0;background:#030714;color:#e6f4f4;font:16px 'Segoe UI',sans-serif;overflow:hidden;user-select:none}canvas{display:block;width:100vw;height:100vh}main{position:absolute;inset:0;background:linear-gradient(90deg,#243446 4%,#263d4aea 26%,transparent 58%);display:flex;align-items:center;padding-left:9vw}section{width:min(360px,80vw)}h1{font:normal clamp(48px,6.6vw,108px) Georgia;letter-spacing:.13em;margin:12px 0;color:#f6ead3;text-shadow:0 0 42px #67eaff55}small,footer{letter-spacing:.26em;color:#dcb674;font-size:12px;font-weight:600}p{color:#dee6cd;line-height:1.55;margin:0 0 30px}button{border-radius:8px;cursor:pointer;width:100%;margin:6px 0;background:#283f52be;color:#deeff5;border:1px solid #9cb1b0;padding:15px 20px;font:500 16px 'Segoe UI';text-align:left;transition:.18s}button:hover,button:focus-visible{background:#1d4655;border-color:#76f6ea;outline:none}button b{float:right;color:#a4dfc6;font-weight:500}.primary{background:#e2c28b;color:#101626;border-color:#fce0ac;font-weight:650}.primary:hover,.primary:focus-visible{background:#ffe5b8;border-color:white}.primary b{color:#45371e}footer{position:absolute;bottom:2.5vh;left:9vw;color:#b4c7b5;font-size:10px}#charge{line-height:1.7}#hud:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#122424a6,transparent 36%),linear-gradient(30deg,#0d25256b,transparent 30%);z-index:-1}#hud{isolation:isolate}#hud{text-shadow:0 1px 5px #000,0 1px 3px #000;position:absolute;inset:0;pointer-events:none;padding:3vh 3vw;letter-spacing:.12em;font-size:13px}#tips{position:absolute;bottom:4vh;color:#acbecd;line-height:2}#bar{margin:12px 0;width:190px;height:5px;background:#412e40}#hp{background:#6cf8e6;height:100%}#pause{pointer-events:auto;position:absolute;top:2vh;right:3vw;width:auto}input{width:100%;accent-color:#e2c28b;margin:18px 0} [hidden]{display:none!important}@media(max-height:675px){section{transform-origin:left center;transform:scale(.75)}footer{display:none}}@media(max-width:720px){main{background:#030915a8}#tips{font-size:10px;max-width:180px}}
+#skills{position:absolute;bottom:3.5vh;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+#skills button{width:clamp(115px,14vw,175px);padding:10px 12px;color:#fff4d8;background:#172a38d9 linear-gradient(#ac94cb75,#ac94cb75) no-repeat left center;background-size:0 100%;font-size:13px;border:1px solid #ffc96e}
+#skills button:nth-child(2){border-color:#6bf6fa;color:#a6f9ff}
+#skills button:nth-child(3){border-color:#d397ff;color:#f9ddff}
+#skills span{display:block;font-size:12px;opacity:.85}
+@media(max-width:850px){#tips{display:none}#skills{left:10px;transform:none}}
+#pack{position:absolute;inset:0;background:#101d2cbf;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#sheet{width:min(980px,94vw);max-height:93vh;overflow:auto;background:linear-gradient(130deg,#203849,#142431);border:1px solid #718285;border-radius:16px;padding:22px 32px 28px;color:#eff4ed;font-size:15px;scrollbar-color:#69838b #142431}
+.booktop,.line,.relic{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.booktop{border-bottom:1px solid #627579;padding-bottom:12px}
+.booktop button,#bagButton{width:auto;padding:10px 15px}
+#bagButton{pointer-events:auto;position:absolute;right:calc(3vw + 76px);top:2vh;min-height:53px}
+h2{font:normal 36px Georgia;margin:5px 0 0;color:#ffebc1}
+#sheet h3{margin:18px 0 10px;color:#e4c185;font-weight:600;font-size:17px}
+.columns{display:grid;grid-template-columns:1fr 1.16fr;gap:36px}
+.line{padding:3px 0;font-size:14px}
+.line strong{color:#fff3db;font-variant-numeric:tabular-nums}
+.attribute,.relic{border-left:3px solid var(--ink);padding:6px 12px 9px;margin:6px 0;background:#ffffff08}
+.attribute>.line,.attribute strong,.relic i,.relic b{color:var(--ink)}
+.attribute>div+div,.relic div div,#sheet p{color:#c3d6e0;line-height:1.45;font-size:13px;margin:0}
+#sheet p{margin:8px 0 12px}
+.relic i{font-size:21px;font-style:normal}.relic>div{flex:1}.relic b{font-size:13px}.legend{margin:8px 0;font-size:14px}
+#skills button{width:clamp(110px,12vw,165px);padding:9px;font-size:13px}
+#skills button:nth-child(4){color:#ffc7c8;border-color:#ef9498}
+@media(max-width:800px){.columns{display:block}#sheet{padding:18px}.relic{font-size:13px}#bagButton{top:12vh;min-height:30px;font-size:12px}#skills{display:grid;grid-template-columns:1fr 1fr;gap:1px}#skills button{margin:1px}}
+body{--paper:#f5e6bf;--ink:#332d28;--bronze:#ac7640;--reed:#214b48}
+main{background:linear-gradient(90deg,#112c32bd,transparent 71%);padding-left:6vw}
+section,#sheet{color:var(--ink);border:1px solid #6f5636;outline:1px solid #efcd92;outline-offset:3px;box-shadow:0 12px 45px #18252b66,inset 0 0 40px #95602c36;background-color:var(--paper);background-image:repeating-linear-gradient(2deg,#70522405 0px,transparent 1px,transparent 4px),radial-gradient(ellipse at 38% 30%,#fff8df,#ebd6a8);border-radius:3px}
+section{position:relative;width:min(410px,88vw);padding:36px 32px 32px;text-align:center}
+section:before,#sheet:before{content:"";position:absolute;inset:9px;border:1px solid #a17341;pointer-events:none}
+section:after{content:"✧　◆　✧";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--reed);color:#eec285;padding:0 14px;border:1px solid #d6ac6c}
+section h1{font:normal clamp(38px,5.6vw,74px) Georgia;letter-spacing:.13em;margin:8px 0 0;padding-left:.13em;text-shadow:0 2px #fff9d8;color:#264542}
+section small,#sheet small{color:#895530;letter-spacing:.2em}
+section p{font:17px/1.36 Georgia;color:#554733;margin:14px 0 19px}
+section button,.booktop button{border:1px solid #a87b45;border-radius:1px;background:#fffae054;color:#3b4034;font:600 16px Georgia;min-height:44px;margin:5px 0;padding:13px 15px}
+section button:before{content:'◇';margin-right:12px;color:#a77439}
+section button b{color:#795731}section button:hover,.booktop button:hover,section button:focus-visible{background:#dbbd82;color:#302516;border-color:#805627}
+section .primary{background:#234d47;color:#ffe8b5;border-color:#b6894d;box-shadow:inset 0 0 0 3px #234d47,inset 0 0 0 4px #b29964}
+section .primary b,section .primary:before{color:#f3cb86}
+footer{color:#f5e4bd}
+.seal{display:block;width:60px;height:60px;margin:-8px auto 10px;color:#916031}
+#sheet{position:relative;max-height:92vh;padding:24px 32px}
+#sheet:before{display:none}
+#sheet h3,#sheet h2,#sheet .line strong{color:#284b46}
+#sheet .attribute>div+div,#sheet .relic div div,#sheet p{color:#62523c}
+#sheet .attribute,#sheet .relic{background:#6440180c;border-color:color-mix(in srgb,var(--ink),#242524 40%)}
+#sheet .attribute .line,#sheet .attribute strong,#sheet .relic i,#sheet .relic b{color:color-mix(in srgb,var(--ink),#181416 64%)}
+#sheet .legend{color:#614825!important}.booktop{border-color:#ad8555}
+#hud{font:15px Georgia;letter-spacing:.025em;text-shadow:none}
+#hud:before{background:none}
+#journalHud{display:inline-block;min-width:296px;max-width:45vw;color:#f7e9c2;background:linear-gradient(105deg,#132e31ec,#193d40bf);border:1px solid #e3c88a;box-shadow:0 2px 6px #2225,inset 0 0 0 3px #172e2e88;padding:14px 18px;font:14px Georgia}
+#status{color:#ffdc94;font-size:16px}#bar{width:100%;height:6px;margin:11px 0;outline:1px solid #d3b479;outline-offset:2px}#hp{background:linear-gradient(90deg,#ae4047,#f17f68)}
+#charge{line-height:1.55}#skills{gap:7px;bottom:2vh}
+#skills button,#bagButton,#pause{font:15px Georgia;background-color:#152f32ed;border:1px solid #dcb875;border-radius:3px;color:#f9e4b7;box-shadow:inset 0 0 0 3px #132f34,inset 0 0 0 4px #dcb87577;text-align:center}
+#skills button{width:clamp(115px,12vw,166px);padding:10px 6px}
+#skills button span{font:12px 'Segoe UI';color:#ffefd0;margin-top:3px}
+#skills button:before{content:'⚔';margin-right:6px;color:#ffcc74}
+#skills button:nth-child(2):before{content:'➶';color:#8bf1ef}
+#skills button:nth-child(3):before{content:'◭';color:#dec3ff}
+#skills button:nth-child(4):before{content:'✹';color:#ff9eb0}
+#tips{font:14px/1.55 Georgia;background:#182e30bc;padding:11px 15px;border-left:2px solid #f7d79a;color:#fff4d7;bottom:3vh}
+@media(max-height:730px){section{transform:scale(.84);transform-origin:left center}footer{display:none}}@media(max-height:540px){section{transform:scale(.7)}}
+@media(max-width:850px){#skills{gap:2px}#journalHud{min-width:0;font:12px Georgia}#skills button{font-size:12px}#status{font-size:13px}}
+main{background:linear-gradient(90deg,#0d292dec 0%,#122f32ce 27%,transparent 60%);padding-left:8vw}
+section{width:min(360px,84vw);padding:0;background:none;color:#fff4d6;text-align:left;border:none;outline:none;box-shadow:none}
+section:before,section:after,section .seal,section button:before,footer{display:none}
+section h1{font:normal clamp(52px,7vw,100px)/1 Georgia;letter-spacing:-.05em;padding:0;margin:6px 0 0;text-shadow:none}
+section small{font:bold 12px 'Segoe UI';color:#ffc57c;letter-spacing:.23em}
+section p{font:16px/1.45 'Segoe UI';color:#f4e9cf;min-height:50px;margin:17px 0 30px}
+section button,section .primary{padding:14px 14px 14px 5px;border:0;border-bottom:1px solid #fff4d646;box-shadow:none;margin:0;background:none;color:#fff4d6;font:500 18px 'Segoe UI'}
+section button b{color:#f0d7ae;font-size:15px}
+section .primary,section button:hover,section button:focus-visible{background:#ffcf80;color:#142f30;padding-left:17px;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}
+section .primary b,section button:hover b{color:#142f30;padding-right:10px}
+#journalHud{font:14px/1.45 'Segoe UI';color:#fff3d4;padding:12px 28px 12px 16px;background:linear-gradient(105deg,#0e272bf2,#0e272bd6 85%,transparent 85.2%);border:none;outline:none;box-shadow:none;min-width:355px}
+#charge,#status,#bar{width:85%}#status{font:600 16px 'Segoe UI'}#bar{outline:none;margin:7px 0}#hp{background:#e27359}
+#skills button,#bagButton,#pause{font:600 14px 'Segoe UI';border:0;border-bottom:2px solid #e6bf78;box-shadow:none;border-radius:0;background-color:#11292bed}
+#skills button:before{display:none}#skills button span{font-size:11px;color:#edce9c}
+#tips{font:13px/1.6 'Segoe UI';background:#102729ba}
+@media(max-width:820px){#journalHud{min-width:280px;font-size:12px}#skills button{font-size:12px;width:22vw}section{width:44vw}section p{font-size:14px}}
+section h1{color:#fff3ce}section label{color:#fff3ce}#charge{font-size:13px}
