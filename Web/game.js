@@ -22,29 +22,77 @@ function gesture(name,duration=.5){pose=name;skillTime=duration}
 function values(){
  return {cut:65*(1+power/100),speed:1+(dex+extra(7))*.002,reload:.42/(1+dex*.004),boomer:47*(1+dex/100),cone:90*(1+magic/100),direct:20*(1+magic/100),detonate:100*(1+magic/100),near:45*(1+magic/100),defense:100*armor/(100+armor)}
 }
+let tab=0
 function openBag(){
  if(state==='pack'){show(beforeBag);return}
  if(!['fight','pause','lost','won'].includes(state)||options)return
- beforeBag=state;show('pack')
- let v=values(),stacks=[]
- for(let a of bag){
- let stack=stacks.find(b=>b.layer===a.layer&&b.type===a.type)
- if(stack)stack.count++;else stacks.push({...a,count:1})
- }
- const line=(name,value)=>'<div class="line"><span>'+name+'</span><strong>'+value+'</strong></div>'
- const stat=(i,n,desc)=>'<div class="attribute" style="--ink:#'+gems[i]+'">'+line(statNames[i],n)+'<div>'+desc+'</div></div>'
- const card=a=>'<div class="relic" style="--ink:#'+gems[a.type]+'"><i>◆</i><div><strong>'+names[a.type]+' × '+a.count+'</strong><div>'+a.layer+' · '+zones[a.zone-1]+'</div></div><b>'+describe(a.type,a.val*a.count)+'</b></div>'
- $('sheet').innerHTML='<div class="booktop"><div><small>МИРА　 /　 СЛОЙ '+stage+'</small><h2>Инвентарь</h2></div><button onclick="openBag()">Закрыть　I</button></div>'+
- '<div class="columns"><div><h3>Характеристики</h3>'+line('Здоровье',Math.ceil(hp)+' / 100')+
- stat(0,power,'Урон клинка +'+power+'%')+stat(1,dex,'Урон бумеранга +'+dex+'% · Скорость атак +'+num(.4*dex)+'% · Движение +'+num(.2*dex)+'%')+stat(2,magic,'Урон конуса и семени +'+magic+'%')+
- line('Броня',armor)+line('Снижение урона',num(v.defense)+'%')+line('Ходьба / бег',num(5*v.speed)+' / '+num(7.2*v.speed)+' м/с')+
- line('Подбор / удар',num((23+extra(6))/20)+' / '+num(range()/20)+' м')+line('Откат Q и R / конуса',num(8/rate())+' / '+num(5/rate())+' с')+'<h3>Урон за попадание · база → итог</h3>'+line('ЛКМ · Клинок','65 → '+num(v.cut)+' / '+num(v.reload)+' с')+line('Q · Бумеранг','47 → '+num(v.boomer))+line('Пробел · Конусный удар','90 → '+num(v.cone))+line('R · Семя порчи','20 → '+num(v.direct))+line('Взрыв семени','100 → '+num(v.detonate)+(mark?' + '+num(mark.extra):''))+line('Соседние враги','45 → '+num(v.near))+
- '<p>Каждый из пяти бумерангов бьёт на пути туда и обратно. Взрыв семени получает ещё 50% урона, нанесённого цели после метки.</p></div>'+
- '<div><h3>Артефакты　'+bag.length+' / 180</h3><p>Бонусы действуют сразу и складываются до конца забега. Справа указана сумма для каждой группы.</p>'+
- (stacks.length?stacks.reverse().map(card).join(''):'<p>Пока пусто. Подойдите к кристаллу, чтобы подобрать его.</p>')+
- '<h3>Что искать на этом слое</h3>'+names.map((n,i)=>'<div class="legend" style="color:#'+gems[i]+'">◆　'+n+'　'+describe(i,stage+1)+'</div>').join('')+'</div></div>'
- $('sheet').scrollTop=0
+ beforeBag=state;show('pack');showPage(tab)
 }
+function showPage(n){
+ tab=n
+ const v=values()
+ const line=(name,value)=>'<div class="line"><span>'+name+'</span><strong>'+value+'</strong></div>'
+ const stat=(i,value,text)=>'<div class="attribute">'+line(statNames[i],value)+'<div>'+text+'</div></div>'
+ const stacks=[]
+ for(let a of bag){
+  let b=stacks.find(b=>b.layer===a.layer&&b.type===a.type)
+  if(b)b.count++;else stacks.push({...a,count:1})
+ }
+ const relic=(a,i,list)=>(i&&list[i-1].layer===a.layer?'':'<p>Слой '+a.layer+'　·　'+zones[a.zone-1]+'</p>')+'<div class="relic" style="--tone:#'+gems[a.type]+'"><i>◆</i><div>'+names[a.type]+' × '+a.count+'</div><b>'+describe(a.type,a.val*a.count)+'</b></div>'
+ let body=n===0?
+  stat(0,power,'Урон клинка +'+power+'%')+stat(1,dex,'Урон бумеранга +'+dex+'% · Скорость атак +'+num(.4*dex)+'% · Движение +'+num(.2*dex)+'%')+stat(2,magic,'Урон конуса и семени +'+magic+'%')+
+  line('Здоровье',Math.ceil(hp)+' / 100')+line('Броня',armor)+line('Снижение урона',num(v.defense)+'%')+line('Ходьба / бег',num(5*v.speed)+' / '+num(7.2*v.speed)+' м/с')+line('Подбор / удар',num((23+extra(6))/20)+' / '+num(range()/20)+' м'):
+ n===1?
+  '<h4>Урон за попадание</h4>'+line('ЛКМ　Клинок','65 → '+num(v.cut))+line('Q　　 Бумеранг','47 → '+num(v.boomer))+line('Пробел　Конус','90 → '+num(v.cone))+line('R　　 Семя порчи','20 → '+num(v.direct))+line('Взрыв семени','100 → '+num(v.detonate)+(mark?' + '+num(mark.extra):''))+line('Соседние враги','45 → '+num(v.near))+
+  '<p>Каждый бумеранг наносит урон на пути туда и обратно. Взрыв семени получает ещё 50% урона, нанесённого цели после метки.</p><h4>Восстановление</h4>'+line('Клинок',num(v.reload)+' с')+line('Бумеранг и семя',num(8/rate())+' с')+line('Конус',num(5/rate())+' с'):
+  '<h4>Собрано　'+bag.length+' / 180</h4>'+(stacks.length?stacks.reverse().map(relic).join(''):'<p>Подойдите к кристаллу, чтобы подобрать его.</p>')+
+  '<h4>На этом слое</h4>'+names.map((name,i)=>line('<span style="color:#'+gems[i]+'">◆</span>　'+name,describe(i,stage+1))).join('')
+ $('sheet').innerHTML='<header><h2>Инвентарь</h2>'+['Герой','Урон','Артефакты'].map((t,i)=>'<button class="'+(n===i?'active':'')+'" onclick="showPage('+i+')">'+t+'</button>').join('')+'<button aria-label="Закрыть" title="Закрыть (I)" onclick="openBag()">×</button></header><div class="spread"><aside class="portrait"><canvas id="figure" width="800" height="800"></canvas><h3>Мира</h3><p>Слой '+stage+' из 5　·　Реликвии '+(36-loot.length)+' / 36</p></aside><article>'+body+'</article></div>'
+ $('figure').getContext('2d').drawImage(render('Explorer',.36,.055,800),0,0)
+ $('pack').scrollTop=0
+}
+function show(next){
+ state=next;if(next==='fight')cameraLock();else if(document.pointerLockElement===c)document.exitPointerLock();fire=false;keys={}
+ let play=state==='fight',paused=state==='pause'
+ $('pack').hidden=state!=='pack';$('menu').hidden=play||state==='pack';$('hud').hidden=!play;c.style.cursor=play?'none':'default'
+ if(play||state==='pack')return
+ $('menu').className=state==='title'?'':'veil'
+ let sub=state==='title'?'Край Бездны':'Слой '+stage+'　/　'+zones[theme-1]
+ let title=options?'Настройки':paused?'Пауза':state==='won'?'Спуск завершён':state==='lost'?'Поражение':'ABYSS'
+ let actions=options?
+  '<label>Звук<input aria-label="Громкость" type="range" value="'+settings.v+'" oninput="settings.v=+this.value;save()" onchange="sound(500)"></label>'+
+  button('Частицы','settings.fx=!settings.fx;save();show(state)',settings.fx?'Вкл':'Выкл')+button('Подсказки','settings.h=!settings.h;save();show(state)',settings.h?'Вкл':'Выкл')+button('Полный экран','fullscreen()')+button('Назад','options=false;show(state)','',true):
+  button(paused?'Продолжить':state==='title'?'Начать спуск':'Ещё раз',paused?'toggle()':'start()','',true)+
+  (paused?'':button('Сложность','settings.d=(settings.d+1)%3;save();show(state)',levels[settings.d]+'　›'))+
+  (state!=='title'?button('Инвентарь','openBag()','I'):'')+button('Настройки','options=true;show(state)')+(state!=='title'?button('В главное меню',"reset();show('title')"):'')
+ $('panel').innerHTML='<div class="kicker">'+sub+'</div>'+(title==='ABYSS'?'<h1>ABYSS</h1>':'<h2>'+title+'</h2>')+
+ (paused&&!options?'<p>'+(unlocked?'Идите к белому ромбу и нажмите E у арки.':'Волн до открытия арки — '+(needed-cleared)+'.')+'<br>Врагов на карте — '+foes.length+'.</p>':'')+'<nav>'+actions+'</nav>'+
+ (paused&&!options?'<aside id="bindings"><h3>Управление</h3>'+[['WASD','Движение'],['Shift','Бег'],['ЛКМ','Удар клинком'],['Q','Бумеранг'],['Пробел','Конусный удар'],['R','Семя порчи'],['E','Войти в арку'],['I','Инвентарь'],['V','Сменить камеру'],['← →','Поворот'],['Tab','Курсор'],['P','Пауза']].map(([key,t])=>'<div><b>'+key+'</b>'+t+'</div>').join('')+'</aside>':'')
+}
+const abilities=[
+ ['basic','cut','Клинок','ЛКМ','#ffe2a1','M36 5 31 18 19 29 15 25 26 12Z M11 22 22 33M15 29 8 36M6 34 10 38'],
+ ['fan','fan','Бумеранг','Q','#9fe8e6','M6 34 14 12 36 6 22 20Z M11 35 24 24 36 12'],
+ ['wave','burst','Конусный удар','Пробел','#d3c4ff','M21 36 7 12Q21 2 35 12Z M12 20Q21 13 30 20 M21 36V14'],
+ ['seedcast','cast','Семя порчи','R','#ffb3af','M21 5C20 15 9 16 10 26Q12 36 21 36Q32 35 32 25C32 19 23 14 21 5Z M21 32Q14 29 21 20Q28 29 21 32 M5 16 9 19 M37 16 33 19']
+]
+$('skills').innerHTML=abilities.map(([id,action,name,key,color,path])=>'<button id="'+id+'" onclick="'+action+'()" aria-label="'+name+'" title="'+name+'"><svg viewBox="0 0 42 42" fill="none" stroke="'+color+'"><circle cx="21" cy="21" r="21" stroke="none" fill="#0b2228b0"/><circle id="'+id+'ring" cx="21" cy="21" r="21" pathLength="100" transform="rotate(-90 21 21)" stroke-width="1.25"/><path id="'+id+'glyph" d="'+path+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="'+color+'36" transform="translate(4 4) scale(.8)"/></svg><span id="'+id+'time"></span><small>'+key+'</small></button>').join('')
+function hud(){
+ $('zone').textContent=zones[theme-1]
+ $('status').textContent=unlocked?'Арка　'+Math.ceil(hypot(hero.x-gate.x,hero.y-gate.y)/20)+' м':'Зачищено волн　'+cleared+' / '+needed
+ $('charge').textContent='Волна '+wave+'　·　'+Math.ceil(wait)+' с до следующей'
+ $('life').textContent=Math.ceil(hp)
+ $('hp').style.width=hp+'%'
+ $('note').textContent=atGate()?(stage===5?'E　Выйти из Бездны':'E　Спуститься глубже'):noteTime>0?notice:''
+ $('tips').textContent=settings.h&&elapsed<6?'WASD　Движение　　 P　Управление':''
+ for(let [id,time,limit] of [['basic',reload,values().reload],['fan',bolt,8],['wave',pulse,5],['seedcast',seedCD,8]]){
+  $(id+'ring').style.strokeDasharray=Math.max(0,100-100*Math.max(0,time)/limit)+' 100'
+  $(id+'glyph').style.opacity=time>0?.25:1
+  $(id+'time').textContent=time>0&&id!=='basic'?(time/rate()).toFixed(1):''
+ }
+}
+
+
+
 function cast(){
  if(state!=='fight'||seedCD>0)return
  let best=null,score=.9
@@ -67,20 +115,8 @@ function tickSeed(dt){
 }
 
 
-function show(next){
- state=next;if(next==='fight')cameraLock();else if(document.pointerLockElement===c)document.exitPointerLock();fire=false;keys={};let play=state==='fight',paused=state==='pause';
- $('pack').hidden=state!=='pack';$('menu').hidden=play||state==='pack';$('hud').hidden=!play;$('tips').hidden=!settings.h;c.style.cursor=play?'none':'default';if(play||state==='pack')return;
- let title={title:'КРАЙ БЕЗДНЫ',pause:'ПАУЗА',lost:'ПОРАЖЕНИЕ　 /　 СЛОЙ '+stage,won:'ПОБЕДА　 /　 5 ИЗ 5'}[state];
- $('panel').innerHTML='<svg class="seal" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="27"/><path d="M40 1L53 40 40 79 27 40Z M2 40H78 M15 15L65 65 M65 15L15 65"/><path d="M40 14L47 40 40 64 33 40Z" fill="#32605a"/><circle cx="40" cy="40" r="4" fill="#edc061"/></svg><small>'+(options?'НАСТРОЙКИ':title)+'</small><h1>ABYSS</h1>'+(options?
- '<label>Громкость эффектов<input aria-label="Громкость" type="range" value="'+settings.v+'" oninput="settings.v=+this.value;save()" onchange="sound(500)"></label>'+
- button('Частицы','settings.fx=!settings.fx;save();show(state)',settings.fx?'Вкл':'Выкл')+button('Подсказки','settings.h=!settings.h;save();show(state)',settings.h?'Вкл':'Выкл')+button('Назад','options=false;show(state)','←',true):
- '<p>'+(state==='won'?'Вы прошли все пять слоёв.':paused?'Бой остановлен. Слой '+stage+' из 5.':'Зачистите 2–4 волны, чтобы открыть путь на следующий слой. '+desc[settings.d])+'</p>'+
- button(paused?'Продолжить':state==='title'?'Начать спуск':'Ещё раз',paused?'toggle()':'start()','→',true)+
- (paused?button('В главное меню',"reset();show('title')",'↩'):button('Сложность','settings.d=(settings.d+1)%3;save();show(state)',levels[settings.d]+'　›'))+
- (state!=='title'?button('Инвентарь','openBag()','I'):'')+button('Настройки','options=true;show(state)','＋')+button('Полный экран','fullscreen()','⛶'))
-}
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
-function start(){bonuses.fill(0);skillTime=0;bag=[];mark=blast=null;dex=seedCD=power=magic=armor=stage=bolt=0;yaw=0;pitch=.13;try{audio??=new AudioContext();audio.resume()}catch{}reset();route=[2,3,4,5];show('fight');descend()}
+function start(){tab=elapsed=0;bonuses.fill(0);skillTime=0;bag=[];mark=blast=null;dex=seedCD=power=magic=armor=stage=bolt=0;yaw=0;pitch=.13;try{audio??=new AudioContext();audio.resume()}catch{}reset();route=[2,3,4,5];show('fight');descend()}
 function toggle(){if(state==='pack'){openBag()}else if(options){options=false;show(state)}else if(state==='fight')show('pause');else if(state==='pause')show('fight')}
 
 let stage=0,loot=[],power=0,magic=0,armor=0,bolt=0,notice='',noteTime=0,theme=1,route=[],gate={x:0,y:0};
@@ -115,7 +151,7 @@ function descend(){
  if(hypot(x-gate.x,y-gate.y)<35){x*=.83;y*=.83}
  loot.push({x,y,type:(i+stage)%9})
  }
- rebuild();hp=Math.min(100,hp+20);notice='Найдите и победите всех врагов';noteTime=2;spawn()
+ rebuild();hp=Math.min(100,hp+20);notice='';noteTime=0;spawn()
 }
 function spawn(){
  wave++;wait=60;
@@ -148,7 +184,7 @@ function cut(){
 }
 function fan(){if(state!=='fight'||bolt>0)return;bolt=8;gesture("throw",.46);sound(530);for(let i=-2;i<=2;i++)shots.push({x:hero.x,y:hero.y,ox:hero.x,oy:hero.y,a:yaw+i*.27,t:0,back:false,seen:new Set,skill:true})}
 onresize=()=>{w=c.width=innerWidth;h=c.height=innerHeight;if(clock>0)draw(clock/1000)};onresize()
-onkeydown=e=>{if(e.repeat)return;if(e.code==='KeyI'){e.preventDefault();openBag();return}if(['Escape','KeyP'].includes(e.code))toggle();else if(state==='fight'){keys[e.code]=1;if(e.code==='Tab'){e.preventDefault();if(document.pointerLockElement===c){cursorFree=true;fire=false;document.exitPointerLock()}else cameraLock()}if(e.code==='KeyF')cut();if(e.code==='KeyV')first=!first;if(e.code==='KeyQ')fan();if(e.code==='KeyR')cast();if(e.code==='KeyE'&&atGate()){descend();return}if(e.code==='Space'){e.preventDefault();burst()}}}
+onkeydown=e=>{if(e.repeat)return;if(state==='pack'&&['ArrowRight','ArrowLeft'].includes(e.code)){showPage((tab+(e.code==='ArrowRight'?1:2))%3);return}if(e.code==='KeyI'){e.preventDefault();openBag();return}if(['Escape','KeyP'].includes(e.code))toggle();else if(state==='fight'){keys[e.code]=1;if(e.code==='Tab'){e.preventDefault();if(document.pointerLockElement===c){cursorFree=true;fire=false;document.exitPointerLock()}else cameraLock()}if(e.code==='KeyF')cut();if(e.code==='KeyV')first=!first;if(e.code==='KeyQ')fan();if(e.code==='KeyR')cast();if(e.code==='KeyE'&&atGate()){descend();return}if(e.code==='Space'){e.preventDefault();burst()}}}
 onkeyup=e=>keys[e.code]=0;onblur=()=>{if(state==='fight')toggle()}
 c.onpointermove=e=>{mouse.x=(e.clientX-x0)/s;mouse.y=(e.clientY-y0)/s}
 c.onpointerdown=e=>{if(!e.button&&state==='fight'){cameraLock();fire=true}};onpointerup=()=>fire=false;
@@ -214,12 +250,7 @@ function update(dt){
  for(let q of dust){q.t-=dt;q.x+=dt*q.xv;q.y+=dt*q.yv}dust=dust.filter(q=>q.t>0);
  if(!hp)show('lost');
  else if(wait<=0)spawn()
- $('status').textContent=stage+' / 5   '+zones[theme-1]+'   ·   Волна '+wave
- for(let [id,time,limit] of [['basic',reload,values().reload],['fan',bolt,8],['wave',pulse,5],['seedcast',seedCD,8]]){
- let el=$(id);el.style.backgroundSize=Math.max(0,100*time/limit)+'% 100%';$(id+'time').textContent=time>0?(time/(id==='basic'?1:rate())).toFixed(1):'Готово'
- }
- $('hp').style.width=hp+'%';
- $('charge').innerHTML=Math.ceil(hp)+' HP · '+(36-loot.length)+'/36 арт. · '+'Волна через '+Math.ceil(wait)+' с<br>'+(unlocked?'Арка открыта　'+Math.ceil(hypot(hero.x-gate.x,hero.y-gate.y)/20)+' м':'Зачищено волн　'+cleared+' / '+needed)+'<br>'+(atGate()?(stage===5?'E — выйти из Бездны':'E — спуститься глубже'):noteTime>0?notice:foes.length?'Осталось врагов　'+foes.length:'Время собрать реликвии')
+ hud()
 }
 const ice='#6affef',gold='#ffd28c',pink='#ff526b';
 function circle(x,y,r,col,line=0){g.beginPath();g.arc(x,y,r,0,tau);if(line){g.strokeStyle=col;g.lineWidth=line;g.stroke()}else{g.fillStyle=col;g.fill()}}
@@ -580,10 +611,11 @@ for(let q of dust){let [x,y,z]=viewSpace([q.x,q.y,13]);if(z>5)circle(w/2+x*F*w/W
  let cross=h*.5+F*h/H*(Math.tan((first?.1:.15)-pitch))
  circle(w*.5,cross,5,'#233026',3);circle(w*.5,cross,5,'#fffae8',1.6)
  let rx=w-76,ry=h-80;circle(rx,ry,54,'#243144b0');circle(rx,ry,54,'#ffe5ae',1);poly('#fff',rx,ry-6,rx-4,ry+5,rx+4,ry+5)
- let gx=gate.x-hero.x,gy=gate.y-hero.y,dk=Math.min(.022,47/(hypot(gx,gy)||1)),ax=rx+(gy*ca-gx*sa)*dk,ay=ry-(gx*ca+gy*sa)*dk;
+ let gx=gate.x-hero.x,gy=gate.y-hero.y,dk=Math.min(.024,47/(hypot(gx,gy)||1)),ax=rx+(gy*ca-gx*sa)*dk,ay=ry-(gx*ca+gy*sa)*dk;
+
+ for(let o of loot){let x=o.x-hero.x,y=o.y-hero.y;let k=Math.min(.024,48/(hypot(x,y)||1));circle(rx+(y*ca-x*sa)*k,ry-(x*ca+y*sa)*k,1.8,'#'+gems[o.type])}
+ for(let u of foes){let x=u.x-hero.x,y=u.y-hero.y,k=Math.min(.024,48/(hypot(x,y)||1));circle(rx+(y*ca-x*sa)*k,ry-(x*ca+y*sa)*k,3.6,u.boss?'#ffd561':'#ff716d')}
  if(unlocked){poly('#ffffff',ax-6,ay,ax,ay-7,ax+6,ay,ax,ay+7);circle(ax,ay,2,'#294139')}
- for(let o of loot){let x=o.x-hero.x,y=o.y-hero.y,k=Math.min(.022,48/(hypot(x,y)||1));g.fillStyle='#'+gems[o.type];g.fillRect(rx+(y*ca-x*sa)*k-2,ry-(x*ca+y*sa)*k-2,5,5)}
- for(let u of foes){let x=u.x-hero.x,y=u.y-hero.y,k=Math.min(.022,48/(hypot(x,y)||1));circle(rx+(y*ca-x*sa)*k,ry-(x*ca+y*sa)*k,4,u.boss?'#ffd561':'#ff716d')}
 }
 
 
