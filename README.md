@@ -1,4 +1,6 @@
-# Abyss · Край Бездны
+# Abyss 1.1 · Край Бездны
+
+В версии 1.1 обновлены меню, боевой интерфейс и инвентарь. Нажмите I и переключайте вкладки стрелками ← и →. Подсказки по управлению доступны в паузе (P).
 
 [Скачать Abyss.exe для Windows x64](https://github.com/metsut/abyss-fieldnotes/raw/refs/heads/build/Abyss.exe) · [Исходники игры](https://github.com/metsut/abyss-fieldnotes/tree/source)
 

@@ -1,89 +1,92 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ABYSS · Край Бездны</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#030714;color:#e6f4f4;font:16px 'Segoe UI',sans-serif;overflow:hidden;user-select:none}canvas{display:block;width:100vw;height:100vh}main{position:absolute;inset:0;background:linear-gradient(90deg,#243446 4%,#263d4aea 26%,transparent 58%);display:flex;align-items:center;padding-left:9vw}section{width:min(360px,80vw)}h1{font:normal clamp(48px,6.6vw,108px) Georgia;letter-spacing:.13em;margin:12px 0;color:#f6ead3;text-shadow:0 0 42px #67eaff55}small,footer{letter-spacing:.26em;color:#dcb674;font-size:12px;font-weight:600}p{color:#dee6cd;line-height:1.55;margin:0 0 30px}button{border-radius:8px;cursor:pointer;width:100%;margin:6px 0;background:#283f52be;color:#deeff5;border:1px solid #9cb1b0;padding:15px 20px;font:500 16px 'Segoe UI';text-align:left;transition:.18s}button:hover,button:focus-visible{background:#1d4655;border-color:#76f6ea;outline:none}button b{float:right;color:#a4dfc6;font-weight:500}.primary{background:#e2c28b;color:#101626;border-color:#fce0ac;font-weight:650}.primary:hover,.primary:focus-visible{background:#ffe5b8;border-color:white}.primary b{color:#45371e}footer{position:absolute;bottom:2.5vh;left:9vw;color:#b4c7b5;font-size:10px}#charge{line-height:1.7}#hud:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#122424a6,transparent 36%),linear-gradient(30deg,#0d25256b,transparent 30%);z-index:-1}#hud{isolation:isolate}#hud{text-shadow:0 1px 5px #000,0 1px 3px #000;position:absolute;inset:0;pointer-events:none;padding:3vh 3vw;letter-spacing:.12em;font-size:13px}#tips{position:absolute;bottom:4vh;color:#acbecd;line-height:2}#bar{margin:12px 0;width:190px;height:5px;background:#412e40}#hp{background:#6cf8e6;height:100%}#pause{pointer-events:auto;position:absolute;top:2vh;right:3vw;width:auto}input{width:100%;accent-color:#e2c28b;margin:18px 0} [hidden]{display:none!important}@media(max-height:675px){section{transform-origin:left center;transform:scale(.75)}footer{display:none}}@media(max-width:720px){main{background:#030915a8}#tips{font-size:10px;max-width:180px}}
-#skills{position:absolute;bottom:3.5vh;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
-#skills button{width:clamp(115px,14vw,175px);padding:10px 12px;color:#fff4d8;background:#172a38d9 linear-gradient(#ac94cb75,#ac94cb75) no-repeat left center;background-size:0 100%;font-size:13px;border:1px solid #ffc96e}
-#skills button:nth-child(2){border-color:#6bf6fa;color:#a6f9ff}
-#skills button:nth-child(3){border-color:#d397ff;color:#f9ddff}
-#skills span{display:block;font-size:12px;opacity:.85}
-@media(max-width:850px){#tips{display:none}#skills{left:10px;transform:none}}
-#pack{position:absolute;inset:0;background:#101d2cbf;display:grid;place-items:center;backdrop-filter:blur(6px)}
-#sheet{width:min(980px,94vw);max-height:93vh;overflow:auto;background:linear-gradient(130deg,#203849,#142431);border:1px solid #718285;border-radius:16px;padding:22px 32px 28px;color:#eff4ed;font-size:15px;scrollbar-color:#69838b #142431}
-.booktop,.line,.relic{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.booktop{border-bottom:1px solid #627579;padding-bottom:12px}
-.booktop button,#bagButton{width:auto;padding:10px 15px}
-#bagButton{pointer-events:auto;position:absolute;right:calc(3vw + 76px);top:2vh;min-height:53px}
-h2{font:normal 36px Georgia;margin:5px 0 0;color:#ffebc1}
-#sheet h3{margin:18px 0 10px;color:#e4c185;font-weight:600;font-size:17px}
-.columns{display:grid;grid-template-columns:1fr 1.16fr;gap:36px}
-.line{padding:3px 0;font-size:14px}
-.line strong{color:#fff3db;font-variant-numeric:tabular-nums}
-.attribute,.relic{border-left:3px solid var(--ink);padding:6px 12px 9px;margin:6px 0;background:#ffffff08}
-.attribute>.line,.attribute strong,.relic i,.relic b{color:var(--ink)}
-.attribute>div+div,.relic div div,#sheet p{color:#c3d6e0;line-height:1.45;font-size:13px;margin:0}
-#sheet p{margin:8px 0 12px}
-.relic i{font-size:21px;font-style:normal}.relic>div{flex:1}.relic b{font-size:13px}.legend{margin:8px 0;font-size:14px}
-#skills button{width:clamp(110px,12vw,165px);padding:9px;font-size:13px}
-#skills button:nth-child(4){color:#ffc7c8;border-color:#ef9498}
-@media(max-width:800px){.columns{display:block}#sheet{padding:18px}.relic{font-size:13px}#bagButton{top:12vh;min-height:30px;font-size:12px}#skills{display:grid;grid-template-columns:1fr 1fr;gap:1px}#skills button{margin:1px}}
-body{--paper:#f5e6bf;--ink:#332d28;--bronze:#ac7640;--reed:#214b48}
-main{background:linear-gradient(90deg,#112c32bd,transparent 71%);padding-left:6vw}
-section,#sheet{color:var(--ink);border:1px solid #6f5636;outline:1px solid #efcd92;outline-offset:3px;box-shadow:0 12px 45px #18252b66,inset 0 0 40px #95602c36;background-color:var(--paper);background-image:repeating-linear-gradient(2deg,#70522405 0px,transparent 1px,transparent 4px),radial-gradient(ellipse at 38% 30%,#fff8df,#ebd6a8);border-radius:3px}
-section{position:relative;width:min(410px,88vw);padding:36px 32px 32px;text-align:center}
-section:before,#sheet:before{content:"";position:absolute;inset:9px;border:1px solid #a17341;pointer-events:none}
-section:after{content:"✧　◆　✧";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--reed);color:#eec285;padding:0 14px;border:1px solid #d6ac6c}
-section h1{font:normal clamp(38px,5.6vw,74px) Georgia;letter-spacing:.13em;margin:8px 0 0;padding-left:.13em;text-shadow:0 2px #fff9d8;color:#264542}
-section small,#sheet small{color:#895530;letter-spacing:.2em}
-section p{font:17px/1.36 Georgia;color:#554733;margin:14px 0 19px}
-section button,.booktop button{border:1px solid #a87b45;border-radius:1px;background:#fffae054;color:#3b4034;font:600 16px Georgia;min-height:44px;margin:5px 0;padding:13px 15px}
-section button:before{content:'◇';margin-right:12px;color:#a77439}
-section button b{color:#795731}section button:hover,.booktop button:hover,section button:focus-visible{background:#dbbd82;color:#302516;border-color:#805627}
-section .primary{background:#234d47;color:#ffe8b5;border-color:#b6894d;box-shadow:inset 0 0 0 3px #234d47,inset 0 0 0 4px #b29964}
-section .primary b,section .primary:before{color:#f3cb86}
-footer{color:#f5e4bd}
-.seal{display:block;width:60px;height:60px;margin:-8px auto 10px;color:#916031}
-#sheet{position:relative;max-height:92vh;padding:24px 32px}
-#sheet:before{display:none}
-#sheet h3,#sheet h2,#sheet .line strong{color:#284b46}
-#sheet .attribute>div+div,#sheet .relic div div,#sheet p{color:#62523c}
-#sheet .attribute,#sheet .relic{background:#6440180c;border-color:color-mix(in srgb,var(--ink),#242524 40%)}
-#sheet .attribute .line,#sheet .attribute strong,#sheet .relic i,#sheet .relic b{color:color-mix(in srgb,var(--ink),#181416 64%)}
-#sheet .legend{color:#614825!important}.booktop{border-color:#ad8555}
-#hud{font:15px Georgia;letter-spacing:.025em;text-shadow:none}
-#hud:before{background:none}
-#journalHud{display:inline-block;min-width:296px;max-width:45vw;color:#f7e9c2;background:linear-gradient(105deg,#132e31ec,#193d40bf);border:1px solid #e3c88a;box-shadow:0 2px 6px #2225,inset 0 0 0 3px #172e2e88;padding:14px 18px;font:14px Georgia}
-#status{color:#ffdc94;font-size:16px}#bar{width:100%;height:6px;margin:11px 0;outline:1px solid #d3b479;outline-offset:2px}#hp{background:linear-gradient(90deg,#ae4047,#f17f68)}
-#charge{line-height:1.55}#skills{gap:7px;bottom:2vh}
-#skills button,#bagButton,#pause{font:15px Georgia;background-color:#152f32ed;border:1px solid #dcb875;border-radius:3px;color:#f9e4b7;box-shadow:inset 0 0 0 3px #132f34,inset 0 0 0 4px #dcb87577;text-align:center}
-#skills button{width:clamp(115px,12vw,166px);padding:10px 6px}
-#skills button span{font:12px 'Segoe UI';color:#ffefd0;margin-top:3px}
-#skills button:before{content:'⚔';margin-right:6px;color:#ffcc74}
-#skills button:nth-child(2):before{content:'➶';color:#8bf1ef}
-#skills button:nth-child(3):before{content:'◭';color:#dec3ff}
-#skills button:nth-child(4):before{content:'✹';color:#ff9eb0}
-#tips{font:14px/1.55 Georgia;background:#182e30bc;padding:11px 15px;border-left:2px solid #f7d79a;color:#fff4d7;bottom:3vh}
-@media(max-height:730px){section{transform:scale(.84);transform-origin:left center}footer{display:none}}@media(max-height:540px){section{transform:scale(.7)}}
-@media(max-width:850px){#skills{gap:2px}#journalHud{min-width:0;font:12px Georgia}#skills button{font-size:12px}#status{font-size:13px}}
-main{background:linear-gradient(90deg,#0d292dec 0%,#122f32ce 27%,transparent 60%);padding-left:8vw}
-section{width:min(360px,84vw);padding:0;background:none;color:#fff4d6;text-align:left;border:none;outline:none;box-shadow:none}
-section:before,section:after,section .seal,section button:before,footer{display:none}
-section h1{font:normal clamp(52px,7vw,100px)/1 Georgia;letter-spacing:-.05em;padding:0;margin:6px 0 0;text-shadow:none}
-section small{font:bold 12px 'Segoe UI';color:#ffc57c;letter-spacing:.23em}
-section p{font:16px/1.45 'Segoe UI';color:#f4e9cf;min-height:50px;margin:17px 0 30px}
-section button,section .primary{padding:14px 14px 14px 5px;border:0;border-bottom:1px solid #fff4d646;box-shadow:none;margin:0;background:none;color:#fff4d6;font:500 18px 'Segoe UI'}
-section button b{color:#f0d7ae;font-size:15px}
-section .primary,section button:hover,section button:focus-visible{background:#ffcf80;color:#142f30;padding-left:17px;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}
-section .primary b,section button:hover b{color:#142f30;padding-right:10px}
-#journalHud{font:14px/1.45 'Segoe UI';color:#fff3d4;padding:12px 28px 12px 16px;background:linear-gradient(105deg,#0e272bf2,#0e272bd6 85%,transparent 85.2%);border:none;outline:none;box-shadow:none;min-width:355px}
-#charge,#status,#bar{width:85%}#status{font:600 16px 'Segoe UI'}#bar{outline:none;margin:7px 0}#hp{background:#e27359}
-#skills button,#bagButton,#pause{font:600 14px 'Segoe UI';border:0;border-bottom:2px solid #e6bf78;box-shadow:none;border-radius:0;background-color:#11292bed}
-#skills button:before{display:none}#skills button span{font-size:11px;color:#edce9c}
-#tips{font:13px/1.6 'Segoe UI';background:#102729ba}
-@media(max-width:820px){#journalHud{min-width:280px;font-size:12px}#skills button{font-size:12px;width:22vw}section{width:44vw}section p{font-size:14px}}
-section h1{color:#fff3ce}section label{color:#fff3ce}#charge{font-size:13px}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abyss · Край Бездны</title>
+<style>*{box-sizing:border-box}
+:root{--gold:#ffda90;--cream:#fff6e2;--dim:#bbcdc4;--ink:#0c2226}
+body{margin:0;overflow:hidden;background:var(--ink);color:var(--cream);font:16px 'Segoe UI',sans-serif;user-select:none;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+#world,#hud,main,#pack{position:fixed;inset:0;width:100%;height:100%}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;transition:color .18s,transform .18s}
+button:hover,button:focus-visible{color:var(--gold)}
+button:focus-visible{outline:1px dotted currentColor;outline-offset:3px}
+main{display:flex;align-items:center;padding-left:9vw;background:linear-gradient(90deg,#081e24f2,#102c30cd 25%,#15333773 39%,transparent 62%);text-shadow:0 2px 6px #001c23}
+main.veil{background:linear-gradient(90deg,#071d22f7 5%,#0d282de6 45%,#10242764);backdrop-filter:blur(7px)}
+#panel{width:min(360px,42vw);animation:fade .45s}
+@keyframes fade{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+h1,h2,h3{font:normal 1em Georgia,serif;margin:0}
+h1{font-size:clamp(64px,8.2vw,145px);line-height:1;letter-spacing:.045em;margin-left:-.045em}
+h2{font-size:clamp(32px,3.8vw,63px)}
+.kicker{font-size:12px;letter-spacing:.33em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.kicker:before{content:'';width:48px;height:1px;background:currentColor}
+#panel nav{margin-top:clamp(21px,6vh,74px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,2.1vh,28px)}
+#panel button,#panel label{position:relative;display:flex;align-items:center;gap:24px;text-shadow:inherit;font-size:clamp(17px,1.42vw,24px)}
+#panel button b{font-size:.86em;font-weight:400;color:#ffe1a3}
+#panel button.primary{font:normal clamp(27px,2.45vw,42px) Georgia;color:var(--gold);margin-bottom:5px}
+#panel button:before{content:'';position:absolute;left:-32px;width:11px;height:11px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 0 3px #142c2e,0 0 0 4px #f7c479;opacity:0;transition:.18s}
+#panel nav:not(:hover) .primary:before,#panel button:hover:before,#panel button:focus-visible:before{opacity:1}
+#panel button:hover{transform:translateX(6px)}
+#panel p{color:#d9e3da;line-height:1.55}
+input{width:13vw;accent-color:var(--gold)}
+#bindings{position:absolute;right:9vw;top:50%;transform:translateY(-50%);width:min(34vw,440px);font-size:clamp(13px,1.2vw,18px)}
+#bindings h3{font-size:1.7em;margin-bottom:1em}
+#bindings div,.line,.relic{display:flex;align-items:baseline;gap:14px}
+#bindings div{line-height:1.95}
+#bindings b{min-width:80px;color:var(--gold)}
+#hud{pointer-events:none;color:#fff9e8;text-shadow:0 1px 3px #071719,0 1px 7px #031618;font-weight:500;background:radial-gradient(ellipse 42% 27% at 0 0,#091c21bc,transparent),linear-gradient(0deg,#06172199,transparent 16%)}
+#hud button{pointer-events:auto;text-shadow:inherit}
+#objective,#tools,#health,#skills,#note,#tips{position:absolute}
+#objective{left:3vw;top:4vh}
+#zone{font:clamp(22px,2.1vw,38px) Georgia;letter-spacing:.015em}
+#status{margin-top:7px;font-size:15px;color:#ffe4a8}
+#charge{margin-top:4px;font-size:13px}
+#tools{display:flex;right:3vw;top:4vh;gap:20px}
+#tools svg{width:29px;fill:none;stroke:currentColor;stroke-width:1.9;display:block;filter:drop-shadow(0 1px 3px #0e2226)}
+#tools small,#skills small{font-size:12px;font-weight:650;letter-spacing:.04em}
+#health{bottom:6vh;left:3vw;display:flex;align-items:center;gap:10px}
+#health svg{width:26px;filter:drop-shadow(0 2px 2px #20252b98)}
+#bar{width:clamp(95px,14vw,280px);height:7px;transform:skewX(-32deg);background:#12272bd9;box-shadow:0 0 0 1px #ffdab289,0 1px 6px #19212680}
+#hp{height:100%;background:linear-gradient(90deg,#e65446,#ffad7b);transition:width .18s}
+#skills,#note,#tips{left:50%;transform:translateX(-50%);text-align:center}
+#skills{bottom:3.8vh;display:flex;gap:clamp(8px,1.6vw,32px)}
+#skills button{width:clamp(50px,4.7vw,80px);position:relative;display:flex;align-items:center;flex-direction:column;gap:5px}
+#skills svg{width:85%;overflow:visible;filter:drop-shadow(0 2px 2px #0a161caa)}
+#skills button:hover{transform:translateY(-4px)}
+#skills span{position:absolute;top:30%;font-size:16px;color:white;font-weight:700}
+#note{bottom:19%;font:clamp(16px,1.55vw,28px) Georgia;width:max-content;max-width:70vw}
+#tips{top:5%;font-size:14px}
+#pack{background:linear-gradient(110deg,#153a40e8,#081e22f7 48%,#0a1e24fb);backdrop-filter:blur(16px);overflow:auto;scrollbar-color:#d6b780 transparent}
+#sheet{width:min(88%,1210px);margin:7vh auto;animation:fade .28s}
+#sheet header{display:flex;align-items:center;gap:3vw}
+#sheet header button:last-child{margin-left:auto;font-size:32px}
+#sheet header button{font-size:clamp(15px,1.45vw,23px);color:var(--dim);position:relative}
+#sheet header .active,#sheet header button:hover{color:var(--gold)}
+.active:after{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:absolute;bottom:-10px;width:100%}
+.spread{display:grid;grid-template-columns:37% 1fr;gap:5%;margin-top:5vh}
+.portrait{position:sticky;top:4vh;height:70vh;display:flex;align-items:center;flex-direction:column;justify-content:center;isolation:isolate}
+.portrait:before{content:'';position:absolute;inset:0 -16%;z-index:-1;background:radial-gradient(ellipse,#d0edcb40,transparent 70%)}
+.portrait canvas{height:90%;filter:drop-shadow(0 15px 20px #0005)}
+.portrait h3{font-size:28px;color:var(--gold)}
+.line,.relic{justify-content:space-between;font-size:clamp(14px,1.24vw,20px);padding:.44em 0}
+.line strong,.relic b{font-weight:500;color:var(--gold);white-space:nowrap}
+.attribute{margin-bottom:1.2em}
+.attribute .line{font:1.38em Georgia;padding-bottom:.12em}
+.attribute div+div,#sheet p,.relic small{color:var(--dim);line-height:1.5;font-size:.95em}
+.relic i{color:var(--tone);font-style:normal}
+.relic div{flex:1}
+.relic small{display:block;font-size:.8em}
+#sheet h4{font-weight:500;font-size:1.18em;color:var(--gold);margin:1em 0}
+@media(max-width:980px),(max-height:600px){#sheet{width:91%;margin:4vh auto;font-size:14px}.spread{grid-template-columns:29% 1fr}.portrait canvas{max-height:42vw}#panel nav{gap:10px;margin-top:18px}#panel button{font-size:16px}#panel button.primary{font-size:24px}#status,#charge{font-size:12px}#note{bottom:22%}#tips{top:15%}}
+@media(max-width:740px){.portrait{display:none}.spread{display:block}#sheet header{flex-wrap:wrap}#sheet h2{width:100%}#tips{display:none}#skills{left:4%;transform:none}#health{bottom:105px}#bindings{right:4vw;width:42vw}#panel{width:50vw}h1{font-size:13vw}}
 </style>
-<canvas id="world"></canvas><div id="hud" hidden><div id="journalHud"><span id="status"></span><div id="bar"><div id="hp"></div></div><div id="charge"></div></div><button id="bagButton" onclick="openBag()">I　Инвентарь</button><button id="pause" onclick="toggle()">Ⅱ</button><div id="skills"><button id="basic" onclick="cut()">ЛКМ · Удар<span id="basictime"></span></button><button id="fan" onclick="fan()">Q · Бумеранг<span id="fantime"></span></button><button id="wave" onclick="burst()">Пробел · Конус<span id="wavetime"></span></button><button id="seedcast" onclick="cast()">R · Семя порчи<span id="seedcasttime"></span></button></div><div id="tips">WASD　 Движение<br>Shift　 Бег<br>Tab　 Курсор<br>V　 Камера　 ← →　 Поворот<br>P　 Пауза　 E　 Войти в арку</div></div>
-<main id="menu"><section id="panel"></section><footer>ЭКСПЕДИЦИЯ　 01　 ◆　 КРАЙ БЕЗДНЫ</footer></main>
+<canvas id="world"></canvas>
+<div id="hud" hidden>
+ <div id="objective"><div id="zone"></div><div id="status"></div><div id="charge"></div></div>
+ <div id="tools">
+ <button onclick="openBag()" title="Инвентарь (I)" aria-label="Инвентарь"><svg viewBox="0 0 32 32"><path d="M12 6V3h8v3M6 22H3v-9h3m20 9h3v-9h-3M6 11Q6 6 13 6h6q7 0 7 5v16H6zM6 12q10 8 20 0M16 14v6M10 24h12"/></svg><small>I</small></button>
+ <button onclick="toggle()" title="Пауза (P)" aria-label="Пауза"><svg viewBox="0 0 32 32"><path d="M11 6v20M21 6v20" stroke-width="4"/></svg><small>P</small></button></div>
+ <div id="health"><svg viewBox="0 0 32 32"><path fill="#ff977c" d="M16 29 3 15C-3 6 9 0 16 9 23 0 35 6 29 15Z"/></svg><div id="bar"><div id="hp"></div></div><b id="life"></b></div>
+ <div id="skills"></div>
+ <div id="note"></div><div id="tips"></div>
+</div>
+<main id="menu"><section id="panel"></section></main>
 <div id="pack" hidden><div id="sheet" role="dialog" aria-label="Инвентарь"></div></div><script>
 const $=id=>document.getElementById(id),c=$('world'),tau=Math.PI*2,{sin,cos,hypot,atan2,random}=Math;
 let g,settings={d:1,v:35,h:true,fx:true};try{Object.assign(settings,JSON.parse(localStorage.abyssOptions||'{}'))}catch{}
@@ -108,29 +111,77 @@ function gesture(name,duration=.5){pose=name;skillTime=duration}
 function values(){
  return {cut:65*(1+power/100),speed:1+(dex+extra(7))*.002,reload:.42/(1+dex*.004),boomer:47*(1+dex/100),cone:90*(1+magic/100),direct:20*(1+magic/100),detonate:100*(1+magic/100),near:45*(1+magic/100),defense:100*armor/(100+armor)}
 }
+let tab=0
 function openBag(){
  if(state==='pack'){show(beforeBag);return}
  if(!['fight','pause','lost','won'].includes(state)||options)return
- beforeBag=state;show('pack')
- let v=values(),stacks=[]
- for(let a of bag){
- let stack=stacks.find(b=>b.layer===a.layer&&b.type===a.type)
- if(stack)stack.count++;else stacks.push({...a,count:1})
- }
- const line=(name,value)=>'<div class="line"><span>'+name+'</span><strong>'+value+'</strong></div>'
- const stat=(i,n,desc)=>'<div class="attribute" style="--ink:#'+gems[i]+'">'+line(statNames[i],n)+'<div>'+desc+'</div></div>'
- const card=a=>'<div class="relic" style="--ink:#'+gems[a.type]+'"><i>◆</i><div><strong>'+names[a.type]+' × '+a.count+'</strong><div>'+a.layer+' · '+zones[a.zone-1]+'</div></div><b>'+describe(a.type,a.val*a.count)+'</b></div>'
- $('sheet').innerHTML='<div class="booktop"><div><small>МИРА　 /　 СЛОЙ '+stage+'</small><h2>Инвентарь</h2></div><button onclick="openBag()">Закрыть　I</button></div>'+
- '<div class="columns"><div><h3>Характеристики</h3>'+line('Здоровье',Math.ceil(hp)+' / 100')+
- stat(0,power,'Урон клинка +'+power+'%')+stat(1,dex,'Урон бумеранга +'+dex+'% · Скорость атак +'+num(.4*dex)+'% · Движение +'+num(.2*dex)+'%')+stat(2,magic,'Урон конуса и семени +'+magic+'%')+
- line('Броня',armor)+line('Снижение урона',num(v.defense)+'%')+line('Ходьба / бег',num(5*v.speed)+' / '+num(7.2*v.speed)+' м/с')+
- line('Подбор / удар',num((23+extra(6))/20)+' / '+num(range()/20)+' м')+line('Откат Q и R / конуса',num(8/rate())+' / '+num(5/rate())+' с')+'<h3>Урон за попадание · база → итог</h3>'+line('ЛКМ · Клинок','65 → '+num(v.cut)+' / '+num(v.reload)+' с')+line('Q · Бумеранг','47 → '+num(v.boomer))+line('Пробел · Конусный удар','90 → '+num(v.cone))+line('R · Семя порчи','20 → '+num(v.direct))+line('Взрыв семени','100 → '+num(v.detonate)+(mark?' + '+num(mark.extra):''))+line('Соседние враги','45 → '+num(v.near))+
- '<p>Каждый из пяти бумерангов бьёт на пути туда и обратно. Взрыв семени получает ещё 50% урона, нанесённого цели после метки.</p></div>'+
- '<div><h3>Артефакты　'+bag.length+' / 180</h3><p>Бонусы действуют сразу и складываются до конца забега. Справа указана сумма для каждой группы.</p>'+
- (stacks.length?stacks.reverse().map(card).join(''):'<p>Пока пусто. Подойдите к кристаллу, чтобы подобрать его.</p>')+
- '<h3>Что искать на этом слое</h3>'+names.map((n,i)=>'<div class="legend" style="color:#'+gems[i]+'">◆　'+n+'　'+describe(i,stage+1)+'</div>').join('')+'</div></div>'
- $('sheet').scrollTop=0
+ beforeBag=state;show('pack');showPage(tab)
 }
+function showPage(n){
+ tab=n
+ const v=values()
+ const line=(name,value)=>'<div class="line"><span>'+name+'</span><strong>'+value+'</strong></div>'
+ const stat=(i,value,text)=>'<div class="attribute">'+line(statNames[i],value)+'<div>'+text+'</div></div>'
+ const stacks=[]
+ for(let a of bag){
+  let b=stacks.find(b=>b.layer===a.layer&&b.type===a.type)
+  if(b)b.count++;else stacks.push({...a,count:1})
+ }
+ const relic=(a,i,list)=>(i&&list[i-1].layer===a.layer?'':'<p>Слой '+a.layer+'　·　'+zones[a.zone-1]+'</p>')+'<div class="relic" style="--tone:#'+gems[a.type]+'"><i>◆</i><div>'+names[a.type]+' × '+a.count+'</div><b>'+describe(a.type,a.val*a.count)+'</b></div>'
+ let body=n===0?
+  stat(0,power,'Урон клинка +'+power+'%')+stat(1,dex,'Урон бумеранга +'+dex+'% · Скорость атак +'+num(.4*dex)+'% · Движение +'+num(.2*dex)+'%')+stat(2,magic,'Урон конуса и семени +'+magic+'%')+
+  line('Здоровье',Math.ceil(hp)+' / 100')+line('Броня',armor)+line('Снижение урона',num(v.defense)+'%')+line('Ходьба / бег',num(5*v.speed)+' / '+num(7.2*v.speed)+' м/с')+line('Подбор / удар',num((23+extra(6))/20)+' / '+num(range()/20)+' м'):
+ n===1?
+  '<h4>Урон за попадание</h4>'+line('ЛКМ　Клинок','65 → '+num(v.cut))+line('Q　　 Бумеранг','47 → '+num(v.boomer))+line('Пробел　Конус','90 → '+num(v.cone))+line('R　　 Семя порчи','20 → '+num(v.direct))+line('Взрыв семени','100 → '+num(v.detonate)+(mark?' + '+num(mark.extra):''))+line('Соседние враги','45 → '+num(v.near))+
+  '<p>Каждый бумеранг наносит урон на пути туда и обратно. Взрыв семени получает ещё 50% урона, нанесённого цели после метки.</p><h4>Восстановление</h4>'+line('Клинок',num(v.reload)+' с')+line('Бумеранг и семя',num(8/rate())+' с')+line('Конус',num(5/rate())+' с'):
+  '<h4>Собрано　'+bag.length+' / 180</h4>'+(stacks.length?stacks.reverse().map(relic).join(''):'<p>Подойдите к кристаллу, чтобы подобрать его.</p>')+
+  '<h4>На этом слое</h4>'+names.map((name,i)=>line('<span style="color:#'+gems[i]+'">◆</span>　'+name,describe(i,stage+1))).join('')
+ $('sheet').innerHTML='<header><h2>Инвентарь</h2>'+['Герой','Урон','Артефакты'].map((t,i)=>'<button class="'+(n===i?'active':'')+'" onclick="showPage('+i+')">'+t+'</button>').join('')+'<button aria-label="Закрыть" title="Закрыть (I)" onclick="openBag()">×</button></header><div class="spread"><aside class="portrait"><canvas id="figure" width="800" height="800"></canvas><h3>Мира</h3><p>Слой '+stage+' из 5　·　Реликвии '+(36-loot.length)+' / 36</p></aside><article>'+body+'</article></div>'
+ $('figure').getContext('2d').drawImage(render('Explorer',.36,.055,800),0,0)
+ $('pack').scrollTop=0
+}
+function show(next){
+ state=next;if(next==='fight')cameraLock();else if(document.pointerLockElement===c)document.exitPointerLock();fire=false;keys={}
+ let play=state==='fight',paused=state==='pause'
+ $('pack').hidden=state!=='pack';$('menu').hidden=play||state==='pack';$('hud').hidden=!play;c.style.cursor=play?'none':'default'
+ if(play||state==='pack')return
+ $('menu').className=state==='title'?'':'veil'
+ let sub=state==='title'?'Край Бездны':'Слой '+stage+'　/　'+zones[theme-1]
+ let title=options?'Настройки':paused?'Пауза':state==='won'?'Спуск завершён':state==='lost'?'Поражение':'ABYSS'
+ let actions=options?
+  '<label>Звук<input aria-label="Громкость" type="range" value="'+settings.v+'" oninput="settings.v=+this.value;save()" onchange="sound(500)"></label>'+
+  button('Частицы','settings.fx=!settings.fx;save();show(state)',settings.fx?'Вкл':'Выкл')+button('Подсказки','settings.h=!settings.h;save();show(state)',settings.h?'Вкл':'Выкл')+button('Полный экран','fullscreen()')+button('Назад','options=false;show(state)','',true):
+  button(paused?'Продолжить':state==='title'?'Начать спуск':'Ещё раз',paused?'toggle()':'start()','',true)+
+  (paused?'':button('Сложность','settings.d=(settings.d+1)%3;save();show(state)',levels[settings.d]+'　›'))+
+  (state!=='title'?button('Инвентарь','openBag()','I'):'')+button('Настройки','options=true;show(state)')+(state!=='title'?button('В главное меню',"reset();show('title')"):'')
+ $('panel').innerHTML='<div class="kicker">'+sub+'</div>'+(title==='ABYSS'?'<h1>ABYSS</h1>':'<h2>'+title+'</h2>')+
+ (paused&&!options?'<p>'+(unlocked?'Идите к белому ромбу и нажмите E у арки.':'Волн до открытия арки — '+(needed-cleared)+'.')+'<br>Врагов на карте — '+foes.length+'.</p>':'')+'<nav>'+actions+'</nav>'+
+ (paused&&!options?'<aside id="bindings"><h3>Управление</h3>'+[['WASD','Движение'],['Shift','Бег'],['ЛКМ','Удар клинком'],['Q','Бумеранг'],['Пробел','Конусный удар'],['R','Семя порчи'],['E','Войти в арку'],['I','Инвентарь'],['V','Сменить камеру'],['← →','Поворот'],['Tab','Курсор'],['P','Пауза']].map(([key,t])=>'<div><b>'+key+'</b>'+t+'</div>').join('')+'</aside>':'')
+}
+const abilities=[
+ ['basic','cut','Клинок','ЛКМ','#ffe2a1','M36 5 31 18 19 29 15 25 26 12Z M11 22 22 33M15 29 8 36M6 34 10 38'],
+ ['fan','fan','Бумеранг','Q','#9fe8e6','M6 34 14 12 36 6 22 20Z M11 35 24 24 36 12'],
+ ['wave','burst','Конусный удар','Пробел','#d3c4ff','M21 36 7 12Q21 2 35 12Z M12 20Q21 13 30 20 M21 36V14'],
+ ['seedcast','cast','Семя порчи','R','#ffb3af','M21 5C20 15 9 16 10 26Q12 36 21 36Q32 35 32 25C32 19 23 14 21 5Z M21 32Q14 29 21 20Q28 29 21 32 M5 16 9 19 M37 16 33 19']
+]
+$('skills').innerHTML=abilities.map(([id,action,name,key,color,path])=>'<button id="'+id+'" onclick="'+action+'()" aria-label="'+name+'" title="'+name+'"><svg viewBox="0 0 42 42" fill="none" stroke="'+color+'"><circle cx="21" cy="21" r="21" stroke="none" fill="#0b2228b0"/><circle id="'+id+'ring" cx="21" cy="21" r="21" pathLength="100" transform="rotate(-90 21 21)" stroke-width="1.25"/><path id="'+id+'glyph" d="'+path+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="'+color+'36" transform="translate(4 4) scale(.8)"/></svg><span id="'+id+'time"></span><small>'+key+'</small></button>').join('')
+function hud(){
+ $('zone').textContent=zones[theme-1]
+ $('status').textContent=unlocked?'Арка　'+Math.ceil(hypot(hero.x-gate.x,hero.y-gate.y)/20)+' м':'Зачищено волн　'+cleared+' / '+needed
+ $('charge').textContent='Волна '+wave+'　·　'+Math.ceil(wait)+' с до следующей'
+ $('life').textContent=Math.ceil(hp)
+ $('hp').style.width=hp+'%'
+ $('note').textContent=atGate()?(stage===5?'E　Выйти из Бездны':'E　Спуститься глубже'):noteTime>0?notice:''
+ $('tips').textContent=settings.h&&elapsed<6?'WASD　Движение　　 P　Управление':''
+ for(let [id,time,limit] of [['basic',reload,values().reload],['fan',bolt,8],['wave',pulse,5],['seedcast',seedCD,8]]){
+  $(id+'ring').style.strokeDasharray=Math.max(0,100-100*Math.max(0,time)/limit)+' 100'
+  $(id+'glyph').style.opacity=time>0?.25:1
+  $(id+'time').textContent=time>0&&id!=='basic'?(time/rate()).toFixed(1):''
+ }
+}
+
+
+
 function cast(){
  if(state!=='fight'||seedCD>0)return
  let best=null,score=.9
@@ -153,20 +204,8 @@ function tickSeed(dt){
 }
 
 
-function show(next){
- state=next;if(next==='fight')cameraLock();else if(document.pointerLockElement===c)document.exitPointerLock();fire=false;keys={};let play=state==='fight',paused=state==='pause';
- $('pack').hidden=state!=='pack';$('menu').hidden=play||state==='pack';$('hud').hidden=!play;$('tips').hidden=!settings.h;c.style.cursor=play?'none':'default';if(play||state==='pack')return;
- let title={title:'КРАЙ БЕЗДНЫ',pause:'ПАУЗА',lost:'ПОРАЖЕНИЕ　 /　 СЛОЙ '+stage,won:'ПОБЕДА　 /　 5 ИЗ 5'}[state];
- $('panel').innerHTML='<svg class="seal" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="27"/><path d="M40 1L53 40 40 79 27 40Z M2 40H78 M15 15L65 65 M65 15L15 65"/><path d="M40 14L47 40 40 64 33 40Z" fill="#32605a"/><circle cx="40" cy="40" r="4" fill="#edc061"/></svg><small>'+(options?'НАСТРОЙКИ':title)+'</small><h1>ABYSS</h1>'+(options?
- '<label>Громкость эффектов<input aria-label="Громкость" type="range" value="'+settings.v+'" oninput="settings.v=+this.value;save()" onchange="sound(500)"></label>'+
- button('Частицы','settings.fx=!settings.fx;save();show(state)',settings.fx?'Вкл':'Выкл')+button('Подсказки','settings.h=!settings.h;save();show(state)',settings.h?'Вкл':'Выкл')+button('Назад','options=false;show(state)','←',true):
- '<p>'+(state==='won'?'Вы прошли все пять слоёв.':paused?'Бой остановлен. Слой '+stage+' из 5.':'Зачистите 2–4 волны, чтобы открыть путь на следующий слой. '+desc[settings.d])+'</p>'+
- button(paused?'Продолжить':state==='title'?'Начать спуск':'Ещё раз',paused?'toggle()':'start()','→',true)+
- (paused?button('В главное меню',"reset();show('title')",'↩'):button('Сложность','settings.d=(settings.d+1)%3;save();show(state)',levels[settings.d]+'　›'))+
- (state!=='title'?button('Инвентарь','openBag()','I'):'')+button('Настройки','options=true;show(state)','＋')+button('Полный экран','fullscreen()','⛶'))
-}
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
-function start(){bonuses.fill(0);skillTime=0;bag=[];mark=blast=null;dex=seedCD=power=magic=armor=stage=bolt=0;yaw=0;pitch=.13;try{audio??=new AudioContext();audio.resume()}catch{}reset();route=[2,3,4,5];show('fight');descend()}
+function start(){tab=elapsed=0;bonuses.fill(0);skillTime=0;bag=[];mark=blast=null;dex=seedCD=power=magic=armor=stage=bolt=0;yaw=0;pitch=.13;try{audio??=new AudioContext();audio.resume()}catch{}reset();route=[2,3,4,5];show('fight');descend()}
 function toggle(){if(state==='pack'){openBag()}else if(options){options=false;show(state)}else if(state==='fight')show('pause');else if(state==='pause')show('fight')}
 
 let stage=0,loot=[],power=0,magic=0,armor=0,bolt=0,notice='',noteTime=0,theme=1,route=[],gate={x:0,y:0};
@@ -201,7 +240,7 @@ function descend(){
  if(hypot(x-gate.x,y-gate.y)<35){x*=.83;y*=.83}
  loot.push({x,y,type:(i+stage)%9})
  }
- rebuild();hp=Math.min(100,hp+20);notice='Найдите и победите всех врагов';noteTime=2;spawn()
+ rebuild();hp=Math.min(100,hp+20);notice='';noteTime=0;spawn()
 }
 function spawn(){
  wave++;wait=60;
@@ -234,7 +273,7 @@ function cut(){
 }
 function fan(){if(state!=='fight'||bolt>0)return;bolt=8;gesture("throw",.46);sound(530);for(let i=-2;i<=2;i++)shots.push({x:hero.x,y:hero.y,ox:hero.x,oy:hero.y,a:yaw+i*.27,t:0,back:false,seen:new Set,skill:true})}
 onresize=()=>{w=c.width=innerWidth;h=c.height=innerHeight;if(clock>0)draw(clock/1000)};onresize()
-onkeydown=e=>{if(e.repeat)return;if(e.code==='KeyI'){e.preventDefault();openBag();return}if(['Escape','KeyP'].includes(e.code))toggle();else if(state==='fight'){keys[e.code]=1;if(e.code==='Tab'){e.preventDefault();if(document.pointerLockElement===c){cursorFree=true;fire=false;document.exitPointerLock()}else cameraLock()}if(e.code==='KeyF')cut();if(e.code==='KeyV')first=!first;if(e.code==='KeyQ')fan();if(e.code==='KeyR')cast();if(e.code==='KeyE'&&atGate()){descend();return}if(e.code==='Space'){e.preventDefault();burst()}}}
+onkeydown=e=>{if(e.repeat)return;if(state==='pack'&&['ArrowRight','ArrowLeft'].includes(e.code)){showPage((tab+(e.code==='ArrowRight'?1:2))%3);return}if(e.code==='KeyI'){e.preventDefault();openBag();return}if(['Escape','KeyP'].includes(e.code))toggle();else if(state==='fight'){keys[e.code]=1;if(e.code==='Tab'){e.preventDefault();if(document.pointerLockElement===c){cursorFree=true;fire=false;document.exitPointerLock()}else cameraLock()}if(e.code==='KeyF')cut();if(e.code==='KeyV')first=!first;if(e.code==='KeyQ')fan();if(e.code==='KeyR')cast();if(e.code==='KeyE'&&atGate()){descend();return}if(e.code==='Space'){e.preventDefault();burst()}}}
 onkeyup=e=>keys[e.code]=0;onblur=()=>{if(state==='fight')toggle()}
 c.onpointermove=e=>{mouse.x=(e.clientX-x0)/s;mouse.y=(e.clientY-y0)/s}
 c.onpointerdown=e=>{if(!e.button&&state==='fight'){cameraLock();fire=true}};onpointerup=()=>fire=false;
@@ -300,12 +339,7 @@ function update(dt){
  for(let q of dust){q.t-=dt;q.x+=dt*q.xv;q.y+=dt*q.yv}dust=dust.filter(q=>q.t>0);
  if(!hp)show('lost');
  else if(wait<=0)spawn()
- $('status').textContent=stage+' / 5   '+zones[theme-1]+'   ·   Волна '+wave
- for(let [id,time,limit] of [['basic',reload,values().reload],['fan',bolt,8],['wave',pulse,5],['seedcast',seedCD,8]]){
- let el=$(id);el.style.backgroundSize=Math.max(0,100*time/limit)+'% 100%';$(id+'time').textContent=time>0?(time/(id==='basic'?1:rate())).toFixed(1):'Готово'
- }
- $('hp').style.width=hp+'%';
- $('charge').innerHTML=Math.ceil(hp)+' HP · '+(36-loot.length)+'/36 арт. · '+'Волна через '+Math.ceil(wait)+' с<br>'+(unlocked?'Арка открыта　'+Math.ceil(hypot(hero.x-gate.x,hero.y-gate.y)/20)+' м':'Зачищено волн　'+cleared+' / '+needed)+'<br>'+(atGate()?(stage===5?'E — выйти из Бездны':'E — спуститься глубже'):noteTime>0?notice:foes.length?'Осталось врагов　'+foes.length:'Время собрать реликвии')
+ hud()
 }
 const ice='#6affef',gold='#ffd28c',pink='#ff526b';
 function circle(x,y,r,col,line=0){g.beginPath();g.arc(x,y,r,0,tau);if(line){g.strokeStyle=col;g.lineWidth=line;g.stroke()}else{g.fillStyle=col;g.fill()}}
@@ -666,10 +700,11 @@ for(let q of dust){let [x,y,z]=viewSpace([q.x,q.y,13]);if(z>5)circle(w/2+x*F*w/W
  let cross=h*.5+F*h/H*(Math.tan((first?.1:.15)-pitch))
  circle(w*.5,cross,5,'#233026',3);circle(w*.5,cross,5,'#fffae8',1.6)
  let rx=w-76,ry=h-80;circle(rx,ry,54,'#243144b0');circle(rx,ry,54,'#ffe5ae',1);poly('#fff',rx,ry-6,rx-4,ry+5,rx+4,ry+5)
- let gx=gate.x-hero.x,gy=gate.y-hero.y,dk=Math.min(.022,47/(hypot(gx,gy)||1)),ax=rx+(gy*ca-gx*sa)*dk,ay=ry-(gx*ca+gy*sa)*dk;
+ let gx=gate.x-hero.x,gy=gate.y-hero.y,dk=Math.min(.024,47/(hypot(gx,gy)||1)),ax=rx+(gy*ca-gx*sa)*dk,ay=ry-(gx*ca+gy*sa)*dk;
+
+ for(let o of loot){let x=o.x-hero.x,y=o.y-hero.y;let k=Math.min(.024,48/(hypot(x,y)||1));circle(rx+(y*ca-x*sa)*k,ry-(x*ca+y*sa)*k,1.8,'#'+gems[o.type])}
+ for(let u of foes){let x=u.x-hero.x,y=u.y-hero.y,k=Math.min(.024,48/(hypot(x,y)||1));circle(rx+(y*ca-x*sa)*k,ry-(x*ca+y*sa)*k,3.6,u.boss?'#ffd561':'#ff716d')}
  if(unlocked){poly('#ffffff',ax-6,ay,ax,ay-7,ax+6,ay,ax,ay+7);circle(ax,ay,2,'#294139')}
- for(let o of loot){let x=o.x-hero.x,y=o.y-hero.y,k=Math.min(.022,48/(hypot(x,y)||1));g.fillStyle='#'+gems[o.type];g.fillRect(rx+(y*ca-x*sa)*k-2,ry-(x*ca+y*sa)*k-2,5,5)}
- for(let u of foes){let x=u.x-hero.x,y=u.y-hero.y,k=Math.min(.022,48/(hypot(x,y)||1));circle(rx+(y*ca-x*sa)*k,ry-(x*ca+y*sa)*k,4,u.boss?'#ffd561':'#ff716d')}
 }
 
 
